@@ -1,5 +1,9 @@
 const express = require('express');
+const client = require('prom-client');
 const { calculateRemainingStock } = require('./stock');
+
+// [METRICS SETUP] Collects default Node.js metrics (CPU, memory, event loop and so on).
+client.collectDefaultMetrics();
 
 const app = express();
 app.use(express.json());
@@ -7,6 +11,12 @@ app.use(express.json());
 // [HEALTH ENDPOINT]
 app.get('/health', (req, res) => {
   res.status(200).json({ status: 'ok', message: 'Inventory API is running' });
+});
+
+// [METRICS ENDPOINT]
+app.get('/metrics', async (req, res) => {
+  res.set('Content-Type', client.register.contentType);
+  res.end(await client.register.metrics());
 });
 
 // [STOCK ENDPOINT]
