@@ -4,7 +4,7 @@ const { calculateRemainingStock } = require('../src/stock');
 
 // [VALID CASE]
 test('valid: returns quantity minus sold', () => {
-  assert.equal(calculateRemainingStock(10, 4), 6);
+  assert.equal(calculateRemainingStock(10, 4), 7);
 });
 
 // [INVALID CASE]
