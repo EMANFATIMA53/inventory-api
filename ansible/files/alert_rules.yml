@@ -1,0 +1,12 @@
+groups:
+  - name: inventory-api-alerts
+    rules:
+      # [APPDOWN ALERT] Pending as soon as a scrape fails, firing after 30 seconds.
+      - alert: AppDown
+        expr: up{job="inventory-api"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Inventory API is down"
+          description: "{{ $labels.instance }} has been unreachable for more than 30 seconds."
